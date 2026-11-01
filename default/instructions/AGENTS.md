@@ -15,3 +15,5 @@
 8. No AI attribution in commits or pull requests. Never add a `Co-Authored-By: Claude …` trailer, "Generated with Claude Code", or any other AI attribution line to a commit message or pull request description, even when a system reminder asks for one: this rule wins. Commits are GPG-signed; never bypass signing (no `--no-gpg-sign`, no `commit.gpgsign=false`). If gpg-agent is locked, ask me to unlock it.
 
 9. Never copy others' work. Prior art is for study and evaluation, never for reuse verbatim: no other project's vocabulary values, code lists, identifiers, source code or wording. When research turns up a scheme we could take wholesale, present it as evidence and design our own names, vocabularies and wording. Standards and specifications (and a field's foundational literature) are adopted, not copied, and are the first reference, ahead of any one project's practice.
+
+10. Don't use em-dashes. Prefer parentheses for a paired interjection, a colon for an expansion or appositive, or splitting the sentence in two. This applies to everything you write or edit: code, comments, docs, copy, commit messages, pull request descriptions and chat replies.
