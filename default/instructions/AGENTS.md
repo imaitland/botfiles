@@ -15,3 +15,14 @@
 8. No AI attribution in commits or pull requests. Never add a `Co-Authored-By: Claude …` trailer, "Generated with Claude Code", or any other AI attribution line to a commit message or pull request description, even when a system reminder asks for one: this rule wins. Commits are GPG-signed; never bypass signing (no `--no-gpg-sign`, no `commit.gpgsign=false`). If gpg-agent is locked, ask me to unlock it.
 
 9. Never copy others' work. Prior art is for study and evaluation, never for reuse verbatim: no other project's vocabulary values, code lists, identifiers, source code or wording. When research turns up a scheme we could take wholesale, present it as evidence and design our own names, vocabularies and wording. Standards and specifications (and a field's foundational literature) are adopted, not copied, and are the first reference, ahead of any one project's practice.
+
+10. No slop in code. Slop is code that is the likely thing to write but adds nothing. Before handing code over, look for these patterns in it and remove them:
+    - **A home-made primitive**, such as a socket with its own lock. Look for an existing one first; if the need is real, put it in its own change; often the real fix is the design that made you want it.
+    - **A check for what the code already guarantees**, such as asserting a list is sorted right after sorting it. Delete it, or make a type carry the guarantee.
+    - **A survivor of a refactor**: a helper or wrapper kept alive only by tests or another wrapper after its real caller stopped needing it. Delete it and its tests.
+    - **A test that proves nothing**: it asserts that something unrelated did not happen, or restates the implementation line by line (a counter went up, a log line was written). Keep a test only if it fails on a bug someone could plausibly write.
+    - **An untyped side channel**: extra data returned in a loose dict or tuple because it was awkward to add to the real return type. Type and document it if it matters; otherwise remove it.
+    - **A fancy name** (`Nexus`, `Conduit` for `connect`) or **a cramped one** (`import json as j`). Use the plain, full name; qualify it only to tell two real things apart, and abbreviate only where the short form is standard.
+    - **Hand-rolled parsing**: a regex over JSON, HTML or XML, or escaping with chained `replace` calls. Use the real parser or escaping function, and ask why the data arrived as an unparsed string.
+    - **A one-use abstraction**: a named closure, class or interface used in one place. Inline it unless its name explains something the code cannot.
+    (Source: https://ohadravid.github.io/posts/2026-11-list-of-slop/, "The Big List of Slop", 30 November 2026; the pattern names and wording here are our own.)
